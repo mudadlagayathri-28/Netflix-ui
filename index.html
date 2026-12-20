@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="Explore Netflix movies and series across every genre with curated posters, trending Top 10 picks, and pure HTML &amp; CSS styling.">
+  <title>Netflix — Watch Movies &amp; TV Shows Across Every Genre</title>
+  <link rel="icon" type="image/svg+xml" href="assets/netflix-n.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="st.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Netflix Home">
+      <img src="assets/netflix-logo.svg" alt="Netflix Logo" width="108" height="29">
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#top-10">Top 10</a>
+      <a href="#genres">All Genres</a>
+      <a href="#action-row">Action &amp; Sci-Fi</a>
+      <a href="#thriller-row">Thriller &amp; Horror</a>
+      <a href="#drama-row">Drama &amp; Classics</a>
+      <a href="#family-row">Family &amp; Anime</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <label class="search-box" aria-label="Search titles">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input type="search" placeholder="Titles, genres..." aria-label="Search titles or genres">
+      </label>
+      <a class="kids-link" href="#kids-card">Kids</a>
+      <button class="icon-btn bell-btn" type="button" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="bell-dot" aria-hidden="true"></span>
+      </button>
+      <a class="profile-chip" href="#footer" aria-label="User Profile">
+        <span class="avatar">Y</span>
+        <span class="caret" aria-hidden="true">&#9662;</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Banner -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-bg" src="assets/hero-frontier.jpg" alt="Astronaut on an alien canyon ridge gazing at a colossal ringed planet">
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <img src="assets/netflix-n.svg" alt="" width="14" height="25">
+          <span>F I L M &nbsp;&middot;&nbsp; O R I G I N A L</span>
+        </div>
+        <h1 id="hero-title">THE <span>LAST</span><br>FRONTIER</h1>
+        <p class="hero-tagline">Beyond the edge of the known universe, a new horizon awakens.</p>
+        <div class="hero-meta">
+          <span class="match">98% Match</span>
+          <span>2026</span>
+          <span class="badge-outline">16+</span>
+          <span>2h 28m</span>
+          <span class="badge-outline">4K UHD</span>
+          <span class="badge-outline">Spatial Audio</span>
+        </div>
+        <p class="hero-description">
+          When a deep-space distress signal echoes from a ringed exoplanet, a reluctant commander
+          and an elite crew embark on a one-way voyage across uncharted nebulae to uncover the truth.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-play" href="#top-10">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 3l14 9-14 9V3z"/></svg>
+            Play
+          </a>
+          <a class="btn btn-info" href="#genres">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Browse Genres
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-rating" aria-label="Maturity rating 16 plus">16+</div>
+    </section>
+
+    <!-- Genre Quick-Jump Pill Strip -->
+    <nav class="genre-pill-bar" aria-label="Quick jump to movie genres">
+      <a class="pill active" href="#genres">All 23 Genres</a>
+      <a class="pill" href="#action-row">Action</a>
+      <a class="pill" href="#adventure-row">Adventure</a>
+      <a class="pill" href="#scifi-row">Sci-Fi</a>
+      <a class="pill" href="#fantasy-row">Fantasy</a>
+      <a class="pill" href="#thriller-row">Thriller</a>
+      <a class="pill" href="#horror-row">Horror</a>
+      <a class="pill" href="#crime-row">Crime</a>
+      <a class="pill" href="#mystery-row">Mystery</a>
+      <a class="pill" href="#drama-row">Drama</a>
+      <a class="pill" href="#romance-row">Romance</a>
+      <a class="pill" href="#comedy-row">Comedy</a>
+      <a class="pill" href="#animation-row">Animation</a>
+      <a class="pill" href="#anime-row">Anime</a>
+      <a class="pill" href="#documentary-row">Documentary</a>
+      <a class="pill" href="#family-row">Family</a>
+      <a class="pill" href="#kids-row">Kids &amp; Teen</a>
+      <a class="pill" href="#superhero-row">Superhero</a>
+      <a class="pill" href="#war-row">War</a>
+      <a class="pill" href="#history-row">History</a>
+      <a class="pill" href="#biography-row">Biography</a>
+      <a class="pill" href="#western-row">Western</a>
+      <a class="pill" href="#musical-row">Musical</a>
+      <a class="pill" href="#sports-row">Sports</a>
+    </nav>
+
+    <!-- Top 10 Trending Row -->
+    <section class="row-section" id="top-10" aria-labelledby="top10-heading">
+      <div class="row-header">
+        <div>
+          <p class="row-kicker">TODAY&rsquo;S MOST WATCHED</p>
+          <h2 id="top10-heading">Top 10 Movies on Netflix Today</h2>
+        </div>
+        <a class="row-link" href="#genres">Explore all genres <span>&rsaquo;</span></a>
+      </div>
+
+      <div class="top10-track">
+        <article class="top10-item">
+          <span class="rank-num" aria-hidden="true">1</span>
+          <a class="top10-card" href="#action-row">
+            <img src="assets/genre-action.jpg" alt="Action movie scene: black sports car drifting in rain with explosions" loading="lazy">
+            <img class="n-badge" src="assets/netflix-n.svg" alt="" width="14" height="24">
+            <div class="top10-overlay">
+              <span class="tag-red">TOP 10</span>
+              <h3>Overdrive Protocol</h3>
+              <p>Action &middot; 2026</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="top10-item">
+          <span class="rank-num" aria-hidden="true">2</span>
+          <a class="top10-card" href="#thriller-row">
+            <img src="assets/genre-thriller.jpg" alt="Thriller movie scene: detective in a rainy brick alley at night" loading="lazy">
+            <img class="n-badge" src="assets/netflix-n.svg" alt="" width="14" height="24">
+            <div class="top10-overlay">
+              <span class="tag-red">NEW FILM</span>
+              <h3>Midnight Witness</h3>
+              <p>Thriller &middot; 2026</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="top10-item">
+          <span class="rank-num" aria-hidden="true">3</span>
+          <a class="top10-card" href="#scifi-row">
+            <img src="assets/hero-frontier.jpg" alt="Sci-Fi movie scene: astronaut watching a ringed planet" loading="lazy">
+            <img class="n-badge" src="assets/netflix-n.svg" alt="" width="14" height="24">
+            <div class="top10-overlay">
+              <span class="tag-red">ORIGINAL</span>
+              <h3>The Last Frontier</h3>
+              <p>Sci-Fi &middot; 2026</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="top10-item">
+          <span class="rank-num" aria-hidden="true">4</span>
+          <a class="top10-card" href="#romance-row">
+            <img src="assets/genre-romance.jpg" alt="Romance movie scene: couple embracing on a Paris rooftop at sunset" loading="lazy">
+            <img class="n-badge" src="assets/netflix-n.svg" alt="" width="14" height="24">
+            <div class="top10-overlay">
+              <span class="tag-red">FAN FAVORITE</span>
+              <h3>Sunset in Paris</h3>
+              <p>Romance &middot; 2025</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="top10-item">
+          <span class="rank-num" aria-hidden="true">5</span>
+          <a class="top10-card" href="#horror-row">
+            <img src="assets/genre-horror.jpg" alt="Horror movie scene: haunted Victorian mansion under a blood moon" loading="lazy">
+            <img class="n-badge" src="assets/netflix-n.svg" alt="" width="14" height="24">
+            <div class="top10-overlay">
+              <span class="tag-red">CHILLING</span>
+              <h3>Blackwood Manor</h3>
+              <p>Horror &middot; 2025</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="top10-item">
+          <span class="rank-num" aria-hidden="true">6</span>
+          <a class="top10-card" href="#comedy-row">
+            <img src="assets/genre-comedy.jpg" alt="Comedy movie scene: four friends laughing inside a retro diner" loading="lazy">
+            <img class="n-badge" src="assets/netflix-n.svg" alt="" width="14" height="24">
+            <div class="top10-overlay">
+              <span class="tag-red">MOST LOVED</span>
+              <h3>Midnight Diner Club</h3>
+              <p>Comedy &middot; 2026</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="top10-item">
+          <span class="rank-num" aria-hidden="true">7</span>
+          <a class="top10-card" href="#adventure-row">
+            <img src="assets/genre-adventure.jpg" alt="Adventure movie scene: ancient Machu Picchu citadel in the Andes" loading="lazy">
+            <img class="n-badge" src="assets/netflix-n.svg" alt="" width="14" height="24">
+            <div class="top10-overlay">
+              <span class="tag-red">EPIC</span>
+              <h3>Citadel of the Sun</h3>
+              <p>Adventure &middot; 2025</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="top10-item">
+          <span class="rank-num" aria-hidden="true">8</span>
+          <a class="top10-card" href="#anime-row">
+            <img src="assets/genre-anime.jpg" alt="Anime inspired scene: red pagoda and Mount Fuji with cherry blossoms" loading="lazy">
+            <img class="n-badge" src="assets/netflix-n.svg" alt="" width="14" height="24">
+            <div class="top10-overlay">
+              <span class="tag-red">TRENDING</span>
+              <h3>Blossom &amp; Steel</h3>
+              <p>Anime &middot; 2026</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="top10-item">
+          <span class="rank-num" aria-hidden="true">9</span>
+          <a class="top10-card" href="#crime-row">
+            <img src="assets/genre-crime.jpg" alt="Crime movie scene: Chicago River and illuminated skyscrapers at night" loading="lazy">
+            <img class="n-badge" src="assets/netflix-n.svg" alt="" width="14" height="24">
+            <div class="top10-overlay">
+              <span class="tag-red">CRIME SAGA</span>
+              <h3>Cold Harbor</h3>
+              <p>Crime &middot; 2025</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="top10-item">
+          <span class="rank-num" aria-hidden="true">10</span>
+          <a class="top10-card" href="#documentary-row">
+            <img class="crop-edge" src="assets/genre-documentary.jpg" alt="Documentary movie scene: humpback whale breaching out of the sea" loading="lazy">
+            <img class="n-badge" src="assets/netflix-n.svg" alt="" width="14" height="24">
+            <div class="top10-overlay">
+              <span class="tag-red">DOCUSERIES</span>
+              <h3>Giants of the Deep</h3>
+              <p>Documentary &middot; 2026</p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- All 23 Movie Genres Visual Directory -->
+    <section class="genre-directory" id="genres" aria-labelledby="genres-heading">
+      <div class="row-header">
+        <div>
+          <p class="row-kicker">23 COMPLETE MOVIE CATEGORIES</p>
+          <h2 id="genres-heading">Explore Every Movie Genre</h2>
+        </div>
+        <span class="row-subnote">Click any genre to jump to its movies</span>
+      </div>
+
+      <div class="genre-grid">
+        <a class="genre-tile" href="#action-row">
+          <img src="assets/genre-action.jpg" alt="Action movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">48 Titles</span><h3>Action</h3><p>High-octane chases &amp; stunts</p></div>
+        </a>
+        <a class="genre-tile" href="#adventure-row">
+          <img src="assets/genre-adventure.jpg" alt="Adventure movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">39 Titles</span><h3>Adventure</h3><p>Lost worlds &amp; epic quests</p></div>
+        </a>
+        <a class="genre-tile" href="#animation-row">
+          <img src="assets/genre-animation.jpg" alt="Animation movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">54 Titles</span><h3>Animation</h3><p>Magical worlds for all ages</p></div>
+        </a>
+        <a class="genre-tile" href="#anime-row">
+          <img src="assets/genre-anime.jpg" alt="Anime movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">62 Titles</span><h3>Anime</h3><p>Japanese hits &amp; originals</p></div>
+        </a>
+        <a class="genre-tile" href="#biography-row">
+          <img src="assets/genre-biography.jpg" alt="Biography movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">27 Titles</span><h3>Biography</h3><p>Remarkable real lives</p></div>
+        </a>
+        <a class="genre-tile" href="#comedy-row">
+          <img src="assets/genre-comedy.jpg" alt="Comedy movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">71 Titles</span><h3>Comedy</h3><p>Feel-good laughs &amp; stand-up</p></div>
+        </a>
+        <a class="genre-tile" href="#crime-row">
+          <img src="assets/genre-crime.jpg" alt="Crime movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">44 Titles</span><h3>Crime</h3><p>Heists, detectives &amp; noir</p></div>
+        </a>
+        <a class="genre-tile" href="#documentary-row">
+          <img class="crop-edge" src="assets/genre-documentary.jpg" alt="Documentary films" loading="lazy">
+          <div class="tile-content"><span class="tile-count">58 Titles</span><h3>Documentary</h3><p>Nature, science &amp; true stories</p></div>
+        </a>
+        <a class="genre-tile" href="#drama-row">
+          <img src="assets/genre-drama.jpg" alt="Drama movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">84 Titles</span><h3>Drama</h3><p>Powerful stories &amp; emotion</p></div>
+        </a>
+        <a class="genre-tile" href="#family-row">
+          <img src="assets/genre-family.jpg" alt="Family movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">49 Titles</span><h3>Family</h3><p>Movie night for everyone</p></div>
+        </a>
+        <a class="genre-tile" href="#fantasy-row">
+          <img src="assets/genre-fantasy.jpg" alt="Fantasy movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">36 Titles</span><h3>Fantasy</h3><p>Kingdoms, magic &amp; legends</p></div>
+        </a>
+        <a class="genre-tile" href="#history-row">
+          <img src="assets/genre-history.jpg" alt="History movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">29 Titles</span><h3>History</h3><p>Eras that shaped the world</p></div>
+        </a>
+        <a class="genre-tile" href="#horror-row">
+          <img src="assets/genre-horror.jpg" alt="Horror movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">42 Titles</span><h3>Horror</h3><p>Chills, ghosts &amp; survival</p></div>
+        </a>
+        <a class="genre-tile" id="kids-card" href="#kids-row">
+          <img src="assets/genre-kids.jpg" alt="Kids and Teen movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">66 Titles</span><h3>Kids &amp; Teen</h3><p>Fun adventures &amp; growing up</p></div>
+        </a>
+        <a class="genre-tile" href="#musical-row">
+          <img src="assets/genre-musical.jpg" alt="Musical movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">23 Titles</span><h3>Musical</h3><p>Symphony, dance &amp; spotlight</p></div>
+        </a>
+        <a class="genre-tile" href="#mystery-row">
+          <img src="assets/genre-mystery.jpg" alt="Mystery movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">38 Titles</span><h3>Mystery</h3><p>Hidden clues &amp; plot twists</p></div>
+        </a>
+        <a class="genre-tile" href="#romance-row">
+          <img src="assets/genre-romance.jpg" alt="Romance movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">57 Titles</span><h3>Romance</h3><p>Timeless love stories</p></div>
+        </a>
+        <a class="genre-tile" href="#scifi-row">
+          <img src="assets/genre-scifi.jpg" alt="Sci-Fi movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">45 Titles</span><h3>Sci-Fi</h3><p>Future tech &amp; space odysseys</p></div>
+        </a>
+        <a class="genre-tile" href="#sports-row">
+          <img src="assets/genre-sports.jpg" alt="Sports movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">26 Titles</span><h3>Sports</h3><p>Underdogs &amp; championships</p></div>
+        </a>
+        <a class="genre-tile" href="#superhero-row">
+          <img src="assets/genre-superhero.jpg" alt="Superhero movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">31 Titles</span><h3>Superhero</h3><p>Legends rise in the storm</p></div>
+        </a>
+        <a class="genre-tile" href="#thriller-row">
+          <img src="assets/genre-thriller.jpg" alt="Thriller movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">53 Titles</span><h3>Thriller</h3><p>Edge-of-your-seat suspense</p></div>
+        </a>
+        <a class="genre-tile" href="#war-row">
+          <img src="assets/genre-war.jpg" alt="War movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">22 Titles</span><h3>War</h3><p>Courage, honor &amp; frontlines</p></div>
+        </a>
+        <a class="genre-tile" href="#western-row">
+          <img src="assets/genre-western.jpg" alt="Western movies" loading="lazy">
+          <div class="tile-content"><span class="tile-count">18 Titles</span><h3>Western</h3><p>Dusty canyons &amp; outlaws</p></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Curated Movie Genre Shelves -->
+    <section class="row-section" id="action-row" aria-labelledby="h-action">
+      <div class="row-header">
+        <h2 id="h-action"><span class="genre-dot"></span>Action &amp; Adrenaline</h2>
+        <span class="row-count">Action &middot; Superhero &middot; War</span>
+      </div>
+      <div class="movie-row">
+        <article class="movie-card">
+          <div class="thumb">
+            <img src="assets/genre-action.jpg" alt="Overdrive Protocol action film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">2h 14m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">97% Match</span><span class="chip">16+</span><span class="chip">4K</span></div>
+            <h3>Overdrive Protocol</h3>
+            <p class="card-genre">Action &middot; Car Chase &middot; Espionage</p>
+            <p class="card-desc">A former getaway driver gets pulled back for one last run across a rain-soaked metropolis.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="superhero-row">
+          <div class="thumb">
+            <img src="assets/genre-superhero.jpg" alt="Voltborn superhero film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">2h 22m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">95% Match</span><span class="chip">13+</span><span class="chip">HDR</span></div>
+            <h3>Stormline: Voltborn</h3>
+            <p class="card-genre">Superhero &middot; Action &middot; Sci-Fi</p>
+            <p class="card-desc">When a city-wide blackout awakens impossible powers, one ordinary engineer becomes its shield.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="war-row">
+          <div class="thumb">
+            <img src="assets/genre-war.jpg" alt="Iron Horizon war drama film" loading="lazy">
+            <span class="runtime">2h 31m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">94% Match</span><span class="chip">16+</span><span class="chip">HD</span></div>
+            <h3>Iron Horizon</h3>
+            <p class="card-genre">War &middot; History &middot; Drama</p>
+            <p class="card-desc">The gripping naval story of an outnumbered crew navigating uncharted waters to hold the line.</p>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="thumb">
+            <img src="assets/photo-1500530855697-b586d89ba3ee.jpg" alt="The Long Way Home action adventure film" loading="lazy">
+            <span class="runtime">1h 58m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">91% Match</span><span class="chip">13+</span><span class="chip">4K</span></div>
+            <h3>No Way Out West</h3>
+            <p class="card-genre">Action &middot; Survival &middot; Adventure</p>
+            <p class="card-desc">Stranded deep beyond the ridge, a lone tracker must cross hostile terrain before dawn.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="row-section" id="scifi-row" aria-labelledby="h-scifi">
+      <div class="row-header">
+        <h2 id="h-scifi"><span class="genre-dot"></span>Sci-Fi, Fantasy &amp; Adventure</h2>
+        <span class="row-count">Sci-Fi &middot; Fantasy &middot; Adventure</span>
+      </div>
+      <div class="movie-row">
+        <article class="movie-card">
+          <div class="thumb">
+            <img src="assets/genre-scifi.jpg" alt="Neon Shinjuku 2099 sci-fi film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">2h 18m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">96% Match</span><span class="chip">16+</span><span class="chip">4K</span></div>
+            <h3>Neon District 2099</h3>
+            <p class="card-genre">Sci-Fi &middot; Cyberpunk &middot; Mystery</p>
+            <p class="card-desc">In a sleepless neon Tokyo, a memory courier uncovers a broadcast sent from ten years ahead.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="fantasy-row">
+          <div class="thumb">
+            <img src="assets/genre-fantasy.jpg" alt="Crown of Mist fantasy film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">2h 10m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">95% Match</span><span class="chip">13+</span><span class="chip">4K</span></div>
+            <h3>Crown of the Alpine Keep</h3>
+            <p class="card-genre">Fantasy &middot; Magic &middot; Adventure</p>
+            <p class="card-desc">A young archivist inherits the key to a sky-high fortress rumored to control the seasons.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="adventure-row">
+          <div class="thumb">
+            <img src="assets/genre-adventure.jpg" alt="Citadel of the Sun adventure film" loading="lazy">
+            <span class="runtime">2h 06m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">93% Match</span><span class="chip">13+</span><span class="chip">HDR</span></div>
+            <h3>Citadel of the Sun</h3>
+            <p class="card-genre">Adventure &middot; Expedition &middot; Mystery</p>
+            <p class="card-desc">Two rival archaeologists follow a century-old map high into the cloud forests of Peru.</p>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="thumb">
+            <img src="assets/photo-1534796636912-3b95b3ab5986.jpg" alt="Beyond the Stars sci-fi film" loading="lazy">
+            <span class="runtime">2h 04m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">92% Match</span><span class="chip">13+</span><span class="chip">4K</span></div>
+            <h3>Starfall Drift</h3>
+            <p class="card-genre">Sci-Fi &middot; Space &middot; Drama</p>
+            <p class="card-desc">Adrift beyond Saturn, a research pilot decodes an ancient melody humming through the void.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="row-section" id="thriller-row" aria-labelledby="h-thriller">
+      <div class="row-header">
+        <h2 id="h-thriller"><span class="genre-dot"></span>Thriller, Crime, Mystery &amp; Horror</h2>
+        <span class="row-count">Keep the lights on</span>
+      </div>
+      <div class="movie-row">
+        <article class="movie-card">
+          <div class="thumb">
+            <img src="assets/genre-thriller.jpg" alt="Midnight Witness thriller film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">1h 56m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">98% Match</span><span class="chip">18+</span><span class="chip">4K</span></div>
+            <h3>Midnight Witness</h3>
+            <p class="card-genre">Thriller &middot; Neo-Noir &middot; Suspense</p>
+            <p class="card-desc">One photograph taken in a rain-soaked alley puts a quiet detective at the center of a conspiracy.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="crime-row">
+          <div class="thumb">
+            <img src="assets/genre-crime.jpg" alt="Cold Harbor crime film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">2h 12m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">94% Match</span><span class="chip">18+</span><span class="chip">HD</span></div>
+            <h3>Cold Harbor Syndicate</h3>
+            <p class="card-genre">Crime &middot; Heist &middot; Drama</p>
+            <p class="card-desc">Beneath the steel bridges of Chicago, three siblings plot an impossible riverfront vault job.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="mystery-row">
+          <div class="thumb">
+            <img src="assets/genre-mystery.jpg" alt="The Missing Folio mystery film" loading="lazy">
+            <span class="runtime">2h 02m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">92% Match</span><span class="chip">13+</span><span class="chip">4K</span></div>
+            <h3>The Missing Folio</h3>
+            <p class="card-genre">Mystery &middot; Whodunit &middot; Period</p>
+            <p class="card-desc">When a priceless manuscript vanishes from a locked library hall, every scholar is a suspect.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="horror-row">
+          <div class="thumb">
+            <img src="assets/genre-horror.jpg" alt="Blackwood Manor horror film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">1h 49m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">90% Match</span><span class="chip">18+</span><span class="chip">HDR</span></div>
+            <h3>Blackwood Manor</h3>
+            <p class="card-genre">Horror &middot; Supernatural &middot; Gothic</p>
+            <p class="card-desc">On the night of a crimson moon, the single lit window at Blackwood beckons a stranger home.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="row-section" id="drama-row" aria-labelledby="h-drama">
+      <div class="row-header">
+        <h2 id="h-drama"><span class="genre-dot"></span>Drama, Romance &amp; True Stories</h2>
+        <span class="row-count">Drama &middot; Romance &middot; Biography &middot; History &middot; Documentary</span>
+      </div>
+      <div class="movie-row">
+        <article class="movie-card">
+          <div class="thumb">
+            <img src="assets/genre-drama.jpg" alt="Last Tram in Lisbon drama film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">2h 05m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">96% Match</span><span class="chip">16+</span><span class="chip">4K</span></div>
+            <h3>Last Tram in Lisbon</h3>
+            <p class="card-genre">Drama &middot; Character Study</p>
+            <p class="card-desc">Over one rainy evening, two estranged brothers trace the old tram route that tore them apart.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="romance-row">
+          <div class="thumb">
+            <img src="assets/genre-romance.jpg" alt="Sunset in Paris romance film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">1h 52m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">97% Match</span><span class="chip">13+</span><span class="chip">4K</span></div>
+            <h3>Sunset in Paris</h3>
+            <p class="card-genre">Romance &middot; Drama &middot; Feel-Good</p>
+            <p class="card-desc">A chance rooftop meeting during a summer storm turns into a weekend neither wants to end.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="biography-row">
+          <div class="thumb">
+            <img src="assets/genre-biography.jpg" alt="Crossing the Fog biography film" loading="lazy">
+            <span class="runtime">2h 15m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">93% Match</span><span class="chip">13+</span><span class="chip">HD</span></div>
+            <h3>Above the Golden Fog</h3>
+            <p class="card-genre">Biography &middot; True Story &middot; Drama</p>
+            <p class="card-desc">The inspiring true journey of the visionary engineers who bridged San Francisco&rsquo;s fiercest tides.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="history-row">
+          <div class="thumb">
+            <img src="assets/genre-history.jpg" alt="Edge of the Atlantic history film" loading="lazy">
+            <span class="runtime">2h 26m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">91% Match</span><span class="chip">16+</span><span class="chip">4K</span></div>
+            <h3>Voyage of the Meridian</h3>
+            <p class="card-genre">History &middot; Adventure &middot; Epic</p>
+            <p class="card-desc">In 1842, a daring captain sails uncharted Atlantic trade winds in pursuit of a new passage.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="documentary-row">
+          <div class="thumb">
+            <img class="crop-edge" src="assets/genre-documentary.jpg" alt="Giants of the Deep documentary film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">1h 34m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">99% Match</span><span class="chip">G</span><span class="chip">4K</span></div>
+            <h3>Giants of the Deep</h3>
+            <p class="card-genre">Documentary &middot; Ocean &middot; Nature</p>
+            <p class="card-desc">Follow migrating humpback whales across 10,000 miles of breathtaking open ocean.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="row-section" id="comedy-row" aria-labelledby="h-comedy">
+      <div class="row-header">
+        <h2 id="h-comedy"><span class="genre-dot"></span>Comedy, Musicals, Family &amp; Kids</h2>
+        <span class="row-count">Comedy &middot; Musical &middot; Family &middot; Kids &amp; Teen</span>
+      </div>
+      <div class="movie-row">
+        <article class="movie-card">
+          <div class="thumb">
+            <img src="assets/genre-comedy.jpg" alt="Midnight Diner Club comedy film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">1h 46m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">95% Match</span><span class="chip">13+</span><span class="chip">4K</span></div>
+            <h3>Midnight Diner Club</h3>
+            <p class="card-genre">Comedy &middot; Friendship &middot; Feel-Good</p>
+            <p class="card-desc">Four best friends reunite at their old booth for milkshakes, secrets, and a night gone sideways.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="musical-row">
+          <div class="thumb">
+            <img src="assets/genre-musical.jpg" alt="Encore at Midnight musical film" loading="lazy">
+            <span class="runtime">2h 08m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">94% Match</span><span class="chip">PG</span><span class="chip">4K</span></div>
+            <h3>Grand Symphony</h3>
+            <p class="card-genre">Musical &middot; Drama &middot; Live Score</p>
+            <p class="card-desc">A rising violinist races against opening night to revive a legendary orchestra hall.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="family-row">
+          <div class="thumb">
+            <img src="assets/genre-family.jpg" alt="Skybound Summer family film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">1h 41m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">96% Match</span><span class="chip">PG</span><span class="chip">4K</span></div>
+            <h3>Skybound Sunrise</h3>
+            <p class="card-genre">Family &middot; Adventure &middot; Heartwarming</p>
+            <p class="card-desc">A quirky grandmother and her grandkids take flight over ancient valleys in a hand-stitched balloon.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="kids-row">
+          <div class="thumb">
+            <img src="assets/genre-kids.jpg" alt="Starlight Fairground kids and teen film" loading="lazy">
+            <span class="runtime">1h 37m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">92% Match</span><span class="chip">G</span><span class="chip">HD</span></div>
+            <h3>Starlight Fairground</h3>
+            <p class="card-genre">Kids &amp; Teen &middot; Mystery &middot; Fun</p>
+            <p class="card-desc">On the last weekend of summer, three friends chase clues hidden inside the glowing carnival.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="row-section" id="animation-row" aria-labelledby="h-animation">
+      <div class="row-header">
+        <h2 id="h-animation"><span class="genre-dot"></span>Animation, Anime, Sports &amp; Western</h2>
+        <span class="row-count">Animation &middot; Anime &middot; Sports &middot; Western</span>
+      </div>
+      <div class="movie-row">
+        <article class="movie-card">
+          <div class="thumb">
+            <img src="assets/genre-animation.jpg" alt="Festival of Embers animated film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">1h 43m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">96% Match</span><span class="chip">PG</span><span class="chip">4K</span></div>
+            <h3>Festival of Embers</h3>
+            <p class="card-genre">Animation &middot; Fantasy &middot; Family</p>
+            <p class="card-desc">Two glowing lantern dragons wake once a century to guide lost travelers back home.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="anime-row">
+          <div class="thumb">
+            <img src="assets/genre-anime.jpg" alt="Blossom and Steel anime film" loading="lazy">
+            <img class="n-mini" src="assets/netflix-n.svg" alt="" width="12" height="21">
+            <span class="runtime">1h 55m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">98% Match</span><span class="chip">13+</span><span class="chip">HDR</span></div>
+            <h3>Blossom &amp; Steel</h3>
+            <p class="card-genre">Anime &middot; Romance &middot; Fantasy</p>
+            <p class="card-desc">Beneath Mount Fuji&rsquo;s spring blossoms, a messenger delivers a letter written across two timelines.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="sports-row">
+          <div class="thumb">
+            <img src="assets/genre-sports.jpg" alt="Chasing Gold sports film" loading="lazy">
+            <span class="runtime">2h 03m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">94% Match</span><span class="chip">PG</span><span class="chip">4K</span></div>
+            <h3>Under the Floodlights</h3>
+            <p class="card-genre">Sports &middot; Biography &middot; Drama</p>
+            <p class="card-desc">After a career-ending setback, an underdog sprinter fights for one final shot on the world stage.</p>
+          </div>
+        </article>
+
+        <article class="movie-card" id="western-row">
+          <div class="thumb">
+            <img src="assets/genre-western.jpg" alt="Red Mesa Outlaw western film" loading="lazy">
+            <span class="runtime">2h 11m</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">93% Match</span><span class="chip">16+</span><span class="chip">4K</span></div>
+            <h3>Red Mesa Outlaw</h3>
+            <p class="card-genre">Western &middot; Frontier &middot; Drama</p>
+            <p class="card-desc">Across the crimson canyons of Monument Valley, a retired marshal saddles up to settle an old debt.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Secondary Atmospheric Picks Strip -->
+    <section class="row-section last-row" aria-labelledby="h-more">
+      <div class="row-header">
+        <h2 id="h-more"><span class="genre-dot"></span>More Atmospheric Picks For You</h2>
+        <a class="row-link" href="#home">Back to top <span>&uarr;</span></a>
+      </div>
+      <div class="movie-row">
+        <article class="movie-card">
+          <div class="thumb"><img src="assets/photo-1519608487953-e999c86e7455.jpg" alt="Kingdom of Night" loading="lazy"><span class="runtime">1h 54m</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">90% Match</span><span class="chip">13+</span><span class="chip">HD</span></div>
+            <h3>Kingdom of Night</h3>
+            <p class="card-genre">Fantasy &middot; Sci-Fi</p>
+            <p class="card-desc">Under a blanket of northern stars, a vanishing kingdom awakens for a single night.</p>
+          </div>
+        </article>
+        <article class="movie-card">
+          <div class="thumb"><img src="assets/photo-1470770841072-f978cf4d019e.jpg" alt="Quiet Valley" loading="lazy"><span class="runtime">1h 48m</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">92% Match</span><span class="chip">13+</span><span class="chip">4K</span></div>
+            <h3>Quiet Valley</h3>
+            <p class="card-genre">Drama &middot; Mystery</p>
+            <p class="card-desc">A peaceful mountain lake hides a secret that every local swore to forget.</p>
+          </div>
+        </article>
+        <article class="movie-card">
+          <div class="thumb"><img src="assets/photo-1464822759023-fed622ff2c3b.jpg" alt="The Last Summit" loading="lazy"><span class="runtime">2h 01m</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">94% Match</span><span class="chip">PG</span><span class="chip">4K</span></div>
+            <h3>The Last Summit</h3>
+            <p class="card-genre">Adventure &middot; Documentary</p>
+            <p class="card-desc">Three climbers attempt a winter ascent no expedition has ever completed.</p>
+          </div>
+        </article>
+        <article class="movie-card">
+          <div class="thumb"><img src="assets/photo-1518837695005-2083093ee35b.jpg" alt="Tidebreaker" loading="lazy"><span class="runtime">1h 59m</span></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="match">89% Match</span><span class="chip">16+</span><span class="chip">HD</span></div>
+            <h3>Tidebreaker</h3>
+            <p class="card-genre">Thriller &middot; Survival</p>
+            <p class="card-desc">Trapped by a relentless ocean storm, a lighthouse keeper uncovers an SOS from below.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer-top">
+      <a class="footer-brand" href="#home" aria-label="Netflix Home">
+        <img src="assets/netflix-logo.svg" alt="Netflix Logo" width="118" height="32">
+      </a>
+      <p class="footer-tagline">Movies across every genre. Built with pure HTML &amp; CSS.</p>
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <h4>Browse</h4>
+        <a href="#top-10">Top 10 Today</a>
+        <a href="#genres">All 23 Genres</a>
+        <a href="#action-row">Action &amp; Superhero</a>
+        <a href="#scifi-row">Sci-Fi &amp; Fantasy</a>
+      </div>
+      <div>
+        <h4>Moods</h4>
+        <a href="#thriller-row">Thriller &amp; Horror</a>
+        <a href="#drama-row">Drama &amp; Romance</a>
+        <a href="#comedy-row">Comedy &amp; Musical</a>
+        <a href="#animation-row">Animation &amp; Anime</a>
+      </div>
+      <div>
+        <h4>Collections</h4>
+        <a href="#documentary-row">Documentaries</a>
+        <a href="#family-row">Family Movie Night</a>
+        <a href="#history-row">History &amp; War</a>
+        <a href="#western-row">Western &amp; Sports</a>
+      </div>
+      <div>
+        <h4>Project Info</h4>
+        <a href="#home">HTML5 Semantic Layout</a>
+        <a href="#genres">CSS Grid &amp; Flexbox</a>
+        <a href="#top-10">Responsive Design</a>
+        <a href="#home">Local Assets Included</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <img src="assets/netflix-n.svg" alt="" width="12" height="22">
+      <span>Netflix-inspired educational HTML &amp; CSS showcase &middot; Logos sourced from Wikimedia Commons</span>
+    </div>
+  </footer>
+</body>
+</html>
