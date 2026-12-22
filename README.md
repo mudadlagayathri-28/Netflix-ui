@@ -18,3 +18,6 @@ A Netflix-inspired website built with pure **HTML5 and CSS3** (zero JavaScript),
 
 ## How to Run
 Open `index.html` directly in any web browser — all logos and images load locally.
+
+## CareerConnect Demo
+Open `pr.html` to view the separate CareerConnect job portal demo, styled by `style.css`. Its original wordmark and company marks are illustrative rather than official brand assets.

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Shop clever tech, everyday gadgets and the best toys at Volt & Play.">
+  <title>Volt &amp; Play — Good tech. Great play.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #19213b;
+      --muted: #788098;
+      --line: #e9ebf2;
+      --paper: #fff;
+      --canvas: #f7f8fc;
+      --purple: #6754e8;
+      --purple-dark: #4b3ac7;
+      --mint: #c9f4e3;
+      --coral: #ff765e;
+      --yellow: #ffda74;
+      --shadow: 0 12px 34px rgba(37, 43, 76, .08);
+      --radius: 18px;
+      font-family: "DM Sans", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    body.locked { overflow: hidden; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #998eff; outline-offset: 3px; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1190px, calc(100% - 48px)); margin-inline: auto; }
+    .announcement { padding: 9px 16px; background: var(--ink); color: #fff; text-align: center; font-size: 12px; letter-spacing: .025em; }
+    .announcement strong { color: #b6f2d8; }
+    .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(233,235,242,.85); background: rgba(255,255,255,.94); backdrop-filter: blur(14px); }
+    .header-inner { min-height: 76px; display: flex; align-items: center; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; font-family: Manrope, sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -.8px; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 12px; background: var(--purple); color: white; font-size: 19px; box-shadow: 0 5px 12px #6754e833; }
+    .brand em { color: var(--purple); font-style: normal; }
+    .search { height: 44px; flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line); border-radius: 13px; background: #f8f9fc; transition: .2s; }
+    .search:focus-within { border-color: #b6afff; box-shadow: 0 0 0 4px #6754e814; background: #fff; }
+    .search svg { width: 19px; color: #838aa0; flex: none; }
+    .search input { width: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 13px; }
+    .search input::placeholder { color: #969caf; }
+    .header-actions { display: flex; align-items: center; gap: 9px; }
+    .icon-button { min-width: 43px; height: 43px; position: relative; display: inline-flex; justify-content: center; align-items: center; gap: 7px; padding: 0 10px; border: 1px solid transparent; border-radius: 13px; background: transparent; cursor: pointer; transition: .18s ease; }
+    .icon-button:hover { border-color: var(--line); background: #f7f8fc; }
+    .icon-button svg { width: 21px; height: 21px; }
+    .action-label { font-size: 12px; font-weight: 700; }
+    .count { position: absolute; top: -3px; right: -2px; min-width: 18px; height: 18px; display: grid; place-items: center; padding: 0 4px; border: 2px solid #fff; border-radius: 99px; background: var(--coral); color: #fff; font-size: 9px; font-weight: 800; }
+    .hero { position: relative; min-height: 370px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; overflow: hidden; margin: 28px auto 0; padding: 46px 7%; border-radius: 28px; background: linear-gradient(115deg,#ddf7ed 0%,#edfaf4 48%,#e9e7ff 100%); }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 340px; height: 340px; right: -65px; top: -145px; background: rgba(255,255,255,.42); }
+    .hero::after { width: 210px; height: 210px; left: 43%; bottom: -155px; background: rgba(255,255,255,.45); }
+    .hero-copy { position: relative; z-index: 2; max-width: 520px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 14px; color: #526276; font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+    .hero h1 { margin: 0; font-family: Manrope,sans-serif; font-size: clamp(36px,5vw,58px); font-weight: 800; letter-spacing: -.065em; line-height: 1.06; }
+    .hero h1 span { color: var(--purple); }
+    .hero-copy > p:not(.eyebrow) { max-width: 390px; margin: 15px 0 21px; color: #59647a; font-size: 14px; line-height: 1.7; }
+    .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--purple); color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 8px 18px #6754e833; cursor: pointer; transition: transform .18s,background .18s; }
+    .primary-button:hover { transform: translateY(-2px); background: var(--purple-dark); }
+    .primary-button svg { width: 17px; }
+    .hero-art { position: relative; z-index: 1; min-height: 270px; display: grid; place-items: center; }
+    .hero-orb { position: absolute; width: min(290px, 85%); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg,#fff 5%,#d1caff 100%); box-shadow: 0 22px 65px #6354c922; }
+    .hero-product { position: relative; width: min(350px,100%); height: 250px; object-fit: cover; border: 8px solid rgba(255,255,255,.62); border-radius: 28px; box-shadow: 0 20px 50px #443b7a2c; transform: rotate(3deg); }
+    .float-tag { position: absolute; right: -4px; bottom: 19px; padding: 12px 16px; border: 1px solid #fff; border-radius: 14px; background: #fff; box-shadow: var(--shadow); font-size: 11px; font-weight: 700; transform: rotate(-3deg); }
+    .float-tag b { display: block; margin-top: 3px; color: var(--purple); font-size: 16px; }
+    .perks { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 23px; color: #59647a; font-size: 11px; font-weight: 700; }
+    .perks span { display: inline-flex; align-items: center; gap: 7px; }
+    .perks i { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 7px; background: #fff; color: #399875; font-size: 12px; font-style: normal; }
+    .shop-section { padding-top: 52px; padding-bottom: 70px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 19px; }
+    .section-heading .eyebrow { margin-bottom: 6px; color: var(--purple); }
+    .section-heading h2 { margin: 0; font-family: Manrope,sans-serif; font-size: 26px; letter-spacing: -.045em; }
+    .result-count { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .sort-wrap { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .sort-wrap select { min-height: 40px; padding: 0 32px 0 12px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink); font-size: 12px; cursor: pointer; }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 15px; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-chip { flex: 0 0 auto; min-height: 38px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: #636b80; font-size: 12px; font-weight: 700; cursor: pointer; transition: .18s ease; }
+    .filter-chip:hover { border-color: #c4bfff; color: var(--purple); }
+    .filter-chip.active { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .product-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
+    .product-card { min-width: 0; overflow: hidden; border: 1px solid #eceef4; border-radius: var(--radius); background: #fff; box-shadow: 0 3px 12px rgba(37,43,76,.025); cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .product-card:hover { transform: translateY(-5px); border-color: #dedafc; box-shadow: var(--shadow); }
+    .product-image { position: relative; aspect-ratio: 1.2; overflow: hidden; background: #f1f2f8; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .product-card:hover .product-image img { transform: scale(1.055); }
+    .sale-pill { position: absolute; top: 12px; left: 12px; padding: 6px 9px; border-radius: 8px; background: #fff; color: #e55b4b; font-size: 10px; font-weight: 800; box-shadow: 0 2px 8px #18204412; }
+    .wish-button { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: #697087; cursor: pointer; transition: .18s; }
+    .wish-button:hover,.wish-button.selected { color: #ee6680; }
+    .wish-button svg { width: 17px; height: 17px; }
+    .product-info { padding: 14px 14px 15px; }
+    .category-label { margin: 0 0 5px; color: var(--purple); font-size: 9px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .product-info h3 { min-height: 40px; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.5; }
+    .rating { display: flex; align-items: center; gap: 5px; margin-top: 7px; color: #f1a92e; font-size: 11px; }
+    .rating small { color: #83899b; font-size: 10px; }
+    .price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; margin-top: 9px; }
+    .price { font-size: 17px; font-weight: 800; letter-spacing: -.035em; }
+    .mrp { color: #969bac; font-size: 10px; text-decoration: line-through; }
+    .discount { color: #258d68; font-size: 10px; font-weight: 800; }
+    .product-badge { display: inline-block; margin-top: 10px; padding: 5px 8px; border-radius: 7px; background: #f2f1ff; color: #6152c9; font-size: 9px; font-weight: 700; }
+    .empty-state { grid-column: 1/-1; padding: 55px 20px; border: 1px dashed #d9dce7; border-radius: var(--radius); color: var(--muted); text-align: center; }
+    .empty-state strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 16px; }
+    footer { padding: 42px 0 20px; border-top: 1px solid var(--line); background: #fff; }
+    .footer-top { display: grid; grid-template-columns: 1.5fr repeat(3,1fr); gap: 35px; padding-bottom: 30px; }
+    .footer-intro p { max-width: 260px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .footer-col h3 { margin: 2px 0 14px; font-size: 12px; }
+    .footer-col a,.footer-col p { display: block; margin: 9px 0; color: var(--muted); font-size: 11px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 19px; }
+    .trust-pill { padding: 7px 10px; border-radius: 8px; background: #f4f4ff; color: #5a4ec0; font-size: 10px; font-weight: 700; }
+    .copyright { padding-top: 18px; border-top: 1px solid var(--line); color: #9096a8; font-size: 10px; }
+    .overlay { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(23,28,48,.48); backdrop-filter: blur(4px); }
+    .overlay.open { display: flex; }
+    .modal { position: relative; width: min(800px,100%); max-height: min(90vh,850px); overflow: auto; border-radius: 22px; background: #fff; box-shadow: 0 25px 80px #11142c42; animation: appear .2s ease-out; }
+    @keyframes appear { from { opacity: 0; transform: translateY(9px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .close-button { position: absolute; top: 13px; right: 13px; z-index: 2; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(247,248,252,.96); color: #626a7e; font-size: 21px; cursor: pointer; }
+    .detail-content { display: grid; grid-template-columns: .92fr 1.08fr; }
+    .detail-photo { min-height: 390px; background: #f1f2f8; }
+    .detail-photo img { width: 100%; height: 100%; min-height: 390px; object-fit: cover; }
+    .detail-copy { padding: 43px 32px 30px; }
+    .detail-copy h2 { margin: 7px 0; font-family: Manrope,sans-serif; font-size: 25px; letter-spacing: -.04em; line-height: 1.2; }
+    .detail-copy > p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .detail-price { margin: 12px 0; font-size: 23px; font-weight: 800; }
+    .detail-price del { margin-left: 7px; color: #969bac; font-size: 13px; font-weight: 500; }
+    .spec-table { width: 100%; margin: 16px 0; border-collapse: collapse; font-size: 11px; }
+    .spec-table td { padding: 8px 5px; border-bottom: 1px solid #eff0f5; }
+    .spec-table td:first-child { width: 39%; color: var(--muted); }
+    .variant-label { display: block; margin: 15px 0 7px; font-size: 11px; font-weight: 700; }
+    .variant-select,.form-field input,.form-field select { width: 100%; height: 42px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); font-size: 12px; }
+    .delivery-check { display: flex; gap: 7px; margin: 14px 0; }
+    .delivery-check input { flex: 1; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; font-size: 11px; }
+    .delivery-check button { padding: 0 12px; border: 1px solid #dad7ff; border-radius: 9px; background: #f6f5ff; color: var(--purple); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .inline-message { min-height: 16px; margin: -7px 0 9px; color: #258d68; font-size: 10px; }
+    .add-button { width: 100%; }
+    .drawer-overlay { justify-content: flex-end; padding: 0; }
+    .drawer { width: min(430px,100%); height: 100%; display: flex; flex-direction: column; background: #fff; box-shadow: -15px 0 55px #12162c24; animation: slide .22s ease-out; }
+    @keyframes slide { from { transform: translateX(25px); opacity: .7; } to { transform: translateX(0); opacity: 1; } }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 23px 23px 17px; border-bottom: 1px solid var(--line); }
+    .drawer-head h2 { margin: 0; font-family: Manrope,sans-serif; font-size: 20px; letter-spacing: -.04em; }
+    .drawer-head span { color: var(--muted); font-size: 11px; }
+    .drawer-items { flex: 1; overflow: auto; padding: 8px 22px; }
+    .cart-item { display: grid; grid-template-columns: 70px 1fr auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid #f0f1f5; }
+    .cart-item img { width: 70px; height: 72px; border-radius: 11px; object-fit: cover; background: #f2f3f8; }
+    .cart-item h3 { margin: 2px 0 4px; font-size: 12px; line-height: 1.4; }
+    .cart-item .item-variant { color: var(--muted); font-size: 10px; }
+    .cart-item .item-price { margin-top: 6px; font-size: 12px; font-weight: 800; }
+    .quantity { display: inline-flex; align-items: center; gap: 9px; margin-top: 8px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; }
+    .quantity button { width: 23px; height: 23px; border: 0; border-radius: 6px; background: #f5f6fa; cursor: pointer; }
+    .quantity span { min-width: 12px; text-align: center; font-size: 11px; font-weight: 700; }
+    .remove-button { align-self: start; border: 0; background: transparent; color: #9a9fb0; font-size: 10px; cursor: pointer; }
+    .remove-button:hover { color: #e35d68; }
+    .cart-empty { padding: 55px 20px; color: var(--muted); text-align: center; font-size: 12px; }
+    .drawer-foot { padding: 17px 22px 23px; border-top: 1px solid var(--line); background: #fff; }
+    .promo-row { display: flex; gap: 7px; margin-bottom: 7px; }
+    .promo-row input { flex: 1; min-width: 0; height: 39px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; font-size: 11px; text-transform: uppercase; }
+    .promo-row button { padding: 0 13px; border: 1px solid #dcd9ff; border-radius: 9px; background: #f5f4ff; color: var(--purple); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .promo-message { min-height: 14px; margin-bottom: 9px; color: #258d68; font-size: 10px; }
+    .total-line { display: flex; justify-content: space-between; margin: 8px 0; color: var(--muted); font-size: 11px; }
+    .total-line.grand { margin: 12px 0 16px; color: var(--ink); font-size: 15px; font-weight: 800; }
+    .drawer-foot .primary-button { width: 100%; }
+    .checkout-modal { width: min(520px,100%); padding: 30px; }
+    .checkout-modal h2 { margin: 2px 0 5px; font-family: Manrope,sans-serif; font-size: 24px; letter-spacing: -.04em; }
+    .checkout-modal > p { margin: 0 0 20px; color: var(--muted); font-size: 12px; }
+    .checkout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-field { display: grid; gap: 6px; }
+    .form-field.full { grid-column: 1/-1; }
+    .form-field label { font-size: 10px; font-weight: 700; }
+    .payment-options { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 7px 0 18px; }
+    .payment-option { display: flex; align-items: center; gap: 6px; padding: 10px 8px; border: 1px solid var(--line); border-radius: 10px; font-size: 10px; cursor: pointer; }
+    .payment-option:has(input:checked) { border-color: #aaa1ff; background: #f6f5ff; }
+    .payment-option input { accent-color: var(--purple); }
+    .checkout-modal .primary-button { width: 100%; }
+    .success-state { padding: 28px 8px 8px; text-align: center; }
+    .success-icon { width: 58px; height: 58px; display: grid; place-items: center; margin: 0 auto 15px; border-radius: 50%; background: #e1f8ed; color: #238a62; font-size: 28px; }
+    .success-state p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+    @media (max-width: 900px) {
+      .header-inner { gap: 15px; }
+      .action-label { display: none; }
+      .product-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .hero { padding-inline: 5%; }
+      .hero-art { min-height: 230px; }
+      .hero-product { width: 300px; height: 220px; }
+      .footer-top { grid-template-columns: 1.3fr 1fr 1fr; }
+      .footer-intro { grid-row: span 2; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 30px,500px); }
+      .announcement { font-size: 10px; }
+      .header-inner { min-height: 65px; flex-wrap: wrap; gap: 8px; padding: 10px 0; }
+      .brand { font-size: 18px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .header-actions { margin-left: auto; }
+      .icon-button { min-width: 38px; width: 38px; height: 38px; padding: 0; }
+      .search { order: 2; flex-basis: 100%; height: 39px; }
+      .hero { min-height: 0; grid-template-columns: 1fr; gap: 0; margin-top: 15px; padding: 31px 23px 18px; border-radius: 22px; }
+      .hero h1 { font-size: clamp(38px,11vw,52px); }
+      .hero-copy > p:not(.eyebrow) { max-width: 330px; margin: 11px 0 16px; font-size: 12px; }
+      .hero-art { min-height: 195px; margin-top: 8px; }
+      .hero-orb { width: 190px; }
+      .hero-product { width: min(270px,90%); height: 175px; border-width: 6px; border-radius: 19px; }
+      .float-tag { right: 2px; bottom: 8px; padding: 9px 12px; font-size: 9px; }
+      .float-tag b { font-size: 13px; }
+      .perks { gap: 9px 15px; margin-top: 17px; font-size: 9px; }
+      .perks i { width: 19px; height: 19px; }
+      .shop-section { padding-top: 37px; padding-bottom: 48px; }
+      .section-heading { align-items: center; }
+      .section-heading h2 { font-size: 22px; }
+      .sort-wrap { display: block; text-align: right; font-size: 0; }
+      .sort-wrap select { max-width: 148px; min-height: 36px; font-size: 10px; }
+      .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+      .product-image { aspect-ratio: .97; }
+      .product-info { padding: 11px 10px 12px; }
+      .product-info h3 { min-height: 39px; font-size: 11px; }
+      .price { font-size: 15px; }
+      .mrp,.discount { font-size: 9px; }
+      .sale-pill { top: 8px; left: 8px; padding: 5px 7px; font-size: 9px; }
+      .wish-button { top: 7px; right: 7px; width: 30px; height: 30px; }
+      .product-badge { font-size: 8px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 23px 18px; }
+      .footer-intro { grid-column: 1/-1; grid-row: auto; }
+      .detail-content { grid-template-columns: 1fr; }
+      .detail-photo { min-height: 230px; max-height: 260px; }
+      .detail-photo img { min-height: 230px; max-height: 260px; }
+      .detail-copy { padding: 23px 20px 22px; }
+      .detail-copy h2 { max-width: 90%; font-size: 22px; }
+      .modal { max-height: 92vh; }
+      .checkout-modal { padding: 26px 20px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little something extra: <strong>free delivery on orders over ₹999</strong> &nbsp;·&nbsp; Made for curious minds</div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#" aria-label="Volt and Play home"><span class="brand-mark">ϟ</span><span>volt <em>&amp;</em> play</span></a>
+      <label class="search" aria-label="Search products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search headphones, toys, smart watches..." autocomplete="off">
+      </label>
+      <div class="header-actions">
+        <button class="icon-button" id="wishlistButton" aria-label="View wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.3Z"/></svg><span class="action-label">Saved</span><span class="count" id="wishCount">0</span>
+        </button>
+        <button class="icon-button" id="cartButton" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="action-label">Bag</span><span class="count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">Good tech. Great play.</p>
+        <h1 id="heroTitle">Little things.<br><span>Big delight.</span></h1>
+        <p>Meet the clever gadgets, feel-good tech and seriously fun toys that make every day a little more brilliant.</p>
+        <button class="primary-button" id="shopNow">Find your next favourite <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+        <div class="perks"><span><i>✓</i> Free delivery over ₹999</span><span><i>↺</i> 7-day easy returns</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orb"></div>
+        <img class="hero-product" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="">
+        <div class="float-tag">The good stuff, picked for you<b>From ₹499</b></div>
+      </div>
+    </section>
+
+    <section class="wrap shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">Your happy place</p><h2>Find your new favourite</h2><p class="result-count" id="resultCount" aria-live="polite"></p></div>
+        <label class="sort-wrap">Sort by
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="rating">Top Rated</option>
+          </select>
+        </label>
+      </div>
+      <div class="filters" role="group" aria-label="Filter products by category">
+        <button class="filter-chip active" data-category="All">All picks</button>
+        <button class="filter-chip" data-category="Electronics">Electronics</button>
+        <button class="filter-chip" data-category="Gadgets">Gadgets</button>
+        <button class="filter-chip" data-category="Toys">Toys</button>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-intro"><a class="brand" href="#"><span class="brand-mark">ϟ</span><span>volt <em>&amp;</em> play</span></a><p>Thoughtful finds for people who love to make, play, listen, learn and explore.</p><div class="trust-row"><span class="trust-pill">Free Delivery</span><span class="trust-pill">Easy Returns</span><span class="trust-pill">Warranty Support</span></div></div>
+        <div class="footer-col"><h3>Explore</h3><a href="#shop">Shop all</a><a href="#shop" data-footer-category="Electronics">Electronics</a><a href="#shop" data-footer-category="Gadgets">Gadgets</a><a href="#shop" data-footer-category="Toys">Toys &amp; games</a></div>
+        <div class="footer-col"><h3>Here to help</h3><a href="mailto:hello@voltandplay.in">Contact us</a><a href="#shop">Delivery &amp; returns</a><a href="#shop">Warranty support</a><p>Mon–Sat, 9am–6pm IST</p></div>
+        <div class="footer-col"><h3>Good to know</h3><a href="#shop">Our story</a><a href="#shop">Safe &amp; certified play</a><p>Made for curious minds, everywhere.</p></div>
+      </div>
+      <div class="copyright">© 2025 Volt &amp; Play. A little more joy, every day. &nbsp;·&nbsp; Prices shown in Indian Rupees (₹).</div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="modal"><button class="close-button" data-close="detailOverlay" aria-label="Close product details">×</button><div class="detail-content" id="detailContent"></div></div>
+  </div>
+  <div class="overlay drawer-overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <aside class="drawer">
+      <div class="drawer-head"><div><h2>Your bag <span id="drawerCount"></span></h2><span>Good choices look good on you.</span></div><button class="close-button" data-close="cartOverlay" aria-label="Close cart">×</button></div>
+      <div class="drawer-items" id="drawerItems"></div>
+      <div class="drawer-foot">
+        <div class="promo-row"><input id="promoInput" type="text" placeholder="Promo code" aria-label="Promo code"><button id="promoButton">Apply</button></div><div class="promo-message" id="promoMessage" aria-live="polite"></div>
+        <div class="total-line"><span>Subtotal</span><span id="subtotal">₹0</span></div><div class="total-line" id="discountLine" hidden><span>WELCOME10 discount</span><span id="discountAmount">−₹0</span></div><div class="total-line grand"><span>Total</span><span id="grandTotal">₹0</span></div>
+        <button class="primary-button" id="checkoutButton">Proceed to checkout <span aria-hidden="true">→</span></button>
+      </div>
+    </aside>
+  </div>
+  <div class="overlay" id="checkoutOverlay" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="modal checkout-modal"><button class="close-button" data-close="checkoutOverlay" aria-label="Close checkout">×</button>
+      <div id="checkoutFormWrap">
+        <p class="eyebrow">Almost yours</p><h2>Where should we send it?</h2><p>Pop in your details and we’ll take it from here.</p>
+        <form id="checkoutForm">
+          <div class="checkout-grid">
+            <div class="form-field"><label for="fullName">Full name</label><input id="fullName" name="name" required autocomplete="name" placeholder="Your name"></div>
+            <div class="form-field"><label for="phone">Phone number</label><input id="phone" name="phone" required inputmode="tel" pattern="[0-9+() -]{10,15}" autocomplete="tel" placeholder="+91 98765 43210"></div>
+            <div class="form-field full"><label for="address">Street address</label><input id="address" name="address" required autocomplete="street-address" placeholder="House / flat, street, area"></div>
+            <div class="form-field"><label for="city">City</label><input id="city" name="city" required autocomplete="address-level2" placeholder="City"></div>
+            <div class="form-field"><label for="postal">PIN code</label><input id="postal" name="postal" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN"></div>
+            <div class="form-field full"><label>Payment method</label>
+              <div class="payment-options"><label class="payment-option"><input type="radio" name="payment" value="UPI" checked> UPI</label><label class="payment-option"><input type="radio" name="payment" value="Card"> Card</label><label class="payment-option"><input type="radio" name="payment" value="Cash on Delivery"> Cash on delivery</label></div>
+            </div>
+          </div>
+          <button class="primary-button" type="submit">Place my order <span id="checkoutTotal">₹0</span></button>
+        </form>
+      </div>
+      <div class="success-state" id="successState" hidden><div class="success-icon">✓</div><h2>It’s a happy day!</h2><p id="successMessage">Your order is confirmed. We’ll send the details shortly.</p><button class="primary-button" id="doneButton">Back to shopping</button></div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {id:1,name:"Studio Pro Wireless Headphones",category:"Electronics",price:3499,mrp:4999,rating:4.8,reviews:216,badge:"1 Yr Warranty",image:"photo-1505740420928-5e560c06d30e",description:"Sink into your favourite sound. These comfy over-ear headphones pair rich, balanced audio with a long-lasting battery and fold-flat portability.",specs:["Up to 40-hour battery","Bluetooth 5.3","USB-C fast charging"],variants:["Midnight Black","Cloud White","Sage Green"]},
+      {id:2,name:"Everyday ANC Bluetooth Headphones",category:"Electronics",price:2299,mrp:3299,rating:4.6,reviews:148,badge:"1 Yr Warranty",image:"photo-1546435770-a3e426bf472b",description:"A little quiet, a lot of comfort. Enjoy focused listening, soft ear cushions and easy all-day wireless listening.",specs:["Active noise reduction","Up to 30-hour battery","Built-in microphone"],variants:["Black","Lilac"]},
+      {id:3,name:"Pulse Mini Bluetooth Speaker",category:"Electronics",price:1499,mrp:2199,rating:4.5,reviews:94,badge:"1 Yr Warranty",image:"photo-1608043152269-423dbba4e7e1",description:"Small speaker, big weekend energy. Take splash-resistant sound from your desk to the balcony and everywhere in between.",specs:["12-hour playback","IPX5 splash resistant","USB-C charging"],variants:["Ocean Blue","Coral","Charcoal"]},
+      {id:4,name:"Smartwatch Active 2 with AMOLED",category:"Electronics",price:4299,mrp:5999,rating:4.7,reviews:187,badge:"1 Yr Warranty",image:"photo-1523275335684-37898b6baf30",description:"A bright AMOLED display, helpful wellness insights and notifications right where you need them.",specs:["1.43-inch AMOLED display","Heart-rate & sleep tracking","5 ATM water resistance"],variants:["Graphite","Rose Gold"]},
+      {id:5,name:"1080p Pocket Projector",category:"Electronics",price:8999,mrp:11999,rating:4.6,reviews:72,badge:"1 Yr Warranty",image:"photo-1593359677879-a4bb92f829d1",description:"Movie night just found its new home. This compact projector creates a vibrant big-screen picture for cosy evenings.",specs:["Native 1080p resolution","HDMI & wireless casting","Built-in stereo speakers"],variants:["Classic White","Space Grey"]},
+      {id:6,name:"MechaKeys Compact Mechanical Keyboard",category:"Electronics",price:2799,mrp:3899,rating:4.7,reviews:133,badge:"1 Yr Warranty",image:"photo-1587829741301-dc798b83add3",description:"Satisfying clicks and a desk-friendly layout come together in a sturdy keyboard built for work and play.",specs:["87-key compact layout","Hot-swappable switches","USB-C detachable cable"],variants:["Cream Tactile","Black Linear"]},
+      {id:7,name:"1080p USB Webcam with Ring Light",category:"Electronics",price:1899,mrp:2699,rating:4.4,reviews:81,badge:"1 Yr Warranty",image:"photo-1587825140708-dfaf72ae4b04",description:"Show up in your best light. Get crisp video and simple plug-and-play setup for calls, classes and streaming.",specs:["Full HD 1080p video","Adjustable ring light","Privacy shutter included"],variants:["Graphite"]},
+      {id:8,name:"Noise-Cancelling Earbuds",category:"Electronics",price:2499,mrp:3499,rating:4.6,reviews:172,badge:"1 Yr Warranty",image:"photo-1606220945770-b5b6c2c55bf1",description:"Pocket-sized listening with active noise reduction, clear calls and a pocket-friendly charging case.",specs:["Up to 28 hours with case","Touch controls","IPX4 water resistance"],variants:["Cloud White","Ink Black","Mint"]},
+      {id:9,name:"Smart LED Light Strip, 5 m",category:"Electronics",price:999,mrp:1499,rating:4.5,reviews:115,badge:"1 Yr Warranty",image:"photo-1550745165-9bc0b252726f",description:"Set the scene in seconds with colours that follow your mood, music or movie night.",specs:["5-metre flexible strip","App & voice control","16 million colour options"],variants:["Multicolour"]},
+      {id:10,name:"AirBeat On-Ear Wireless Headset",category:"Electronics",price:1799,mrp:2599,rating:4.3,reviews:69,badge:"1 Yr Warranty",image:"photo-1583394838336-acd977736f90",description:"Lightweight, cheerful and ready for your everyday playlist, with cushioned ear cups and intuitive controls.",specs:["Up to 24-hour battery","Foldable design","Built-in voice assistant"],variants:["Lavender","Black","Peach"]},
+      {id:11,name:"4K Action Camera Starter Kit",category:"Electronics",price:6499,mrp:8999,rating:4.7,reviews:91,badge:"1 Yr Warranty",image:"photo-1516035069371-29a1b244cc32",description:"Keep the splashy, speedy and spontaneous moments. This easy-to-use action camera is ready for adventures.",specs:["4K video recording","Waterproof case included","Wi-Fi companion app"],variants:["Adventure Black"]},
+      {id:12,name:"Retro Radio Bluetooth Speaker",category:"Electronics",price:2199,mrp:2999,rating:4.5,reviews:56,badge:"1 Yr Warranty",image:"photo-1608156639585-b3a032ef9689",description:"A vintage-inspired little speaker with modern Bluetooth sound and a look that belongs on your shelf.",specs:["Bluetooth 5.0","FM radio & AUX input","Up to 10-hour playback"],variants:["Cream","Forest Green"]},
+      {id:13,name:"4K Streaming Stick",category:"Electronics",price:2999,mrp:3999,rating:4.6,reviews:203,badge:"1 Yr Warranty",image:"photo-1593359677879-a4bb92f829d1",description:"Your favourite shows, in beautifully sharp 4K. Plug into your TV and settle in for a simpler streaming setup.",specs:["4K UHD with HDR","Voice remote included","Dual-band Wi-Fi"],variants:["Black"]},
+      {id:14,name:"Ergo Wireless Mouse",category:"Electronics",price:899,mrp:1299,rating:4.4,reviews:248,badge:"1 Yr Warranty",image:"photo-1527814050087-3793815479db",description:"A comfortable everyday mouse with quiet clicks, smooth tracking and a shape that feels just right.",specs:["2.4 GHz wireless connection","Adjustable DPI","Up to 12-month battery"],variants:["Graphite","Blush"]},
+      {id:15,name:"Portable 20W Bluetooth Speaker",category:"Electronics",price:1999,mrp:2799,rating:4.6,reviews:127,badge:"1 Yr Warranty",image:"photo-1608043152269-423dbba4e7e1",description:"Bring the good vibes along with a punchy, portable speaker made for picnics, playlists and easy sharing.",specs:["20 W stereo output","IPX6 water resistant","Stereo pairing support"],variants:["Blue","Black","Coral"]},
+      {id:16,name:"Digital Drawing Tablet",category:"Electronics",price:3299,mrp:4499,rating:4.5,reviews:63,badge:"1 Yr Warranty",image:"photo-1589739900243-4b52cd9dd8df",description:"Make a little room for big ideas. A responsive drawing surface makes sketches and digital notes feel natural.",specs:["8192 pressure levels","Battery-free stylus","Works with Windows & Mac"],variants:["Small","Medium"]},
+      {id:17,name:"Foldable Laptop Stand",category:"Gadgets",price:799,mrp:1199,rating:4.6,reviews:194,badge:"Adjustable · Aluminium",image:"photo-1527864550417-7fd91fc51a46",description:"Find a more comfortable angle for focused days. This travel-ready stand folds flat and opens in a moment.",specs:["Six adjustable positions","Lightweight aluminium","Fits laptops up to 16 in"],variants:["Silver","Space Grey"]},
+      {id:18,name:"MagSafe-Style Magnetic Phone Stand",category:"Gadgets",price:699,mrp:999,rating:4.4,reviews:102,badge:"1 Yr Warranty",image:"photo-1601784551446-20c9e07cdbdb",description:"Hands-free video calls and cosy screen time, with an adjustable magnetic stand that keeps your desk tidy.",specs:["Strong magnetic hold","360° adjustable angle","Non-slip weighted base"],variants:["Silver","Black"]},
+      {id:19,name:"65W GaN Fast Charger",category:"Gadgets",price:1699,mrp:2399,rating:4.7,reviews:211,badge:"1 Yr Warranty",image:"photo-1609592424823-0f0b5b13fcb2",description:"One compact charger, fewer cables. Power up your everyday devices with intelligent fast charging.",specs:["65 W USB-C Power Delivery","Dual-port charging","Overheat protection"],variants:["White","Black"]},
+      {id:20,name:"Braided USB-C Cable, 2 m",category:"Gadgets",price:349,mrp:599,rating:4.5,reviews:318,badge:"1 Yr Warranty",image:"photo-1558618666-fcd25c85cd64",description:"A tough, tangle-resistant cable that gives your everyday charging setup a little extra reach.",specs:["100 W power delivery","Durable braided nylon","USB-C to USB-C"],variants:["Lilac","Graphite","Mint"]},
+      {id:21,name:"Pocket Power Bank 10000 mAh",category:"Gadgets",price:1299,mrp:1899,rating:4.6,reviews:176,badge:"1 Yr Warranty",image:"photo-1609091839311-d5365f9ff1c5",description:"A little backup for long days out. This slim power bank keeps your phone topped up without weighing you down.",specs:["10,000 mAh capacity","20 W fast charging","Dual USB output"],variants:["White","Black","Lavender"]},
+      {id:22,name:"Mini Bluetooth Tracker Duo",category:"Gadgets",price:1199,mrp:1699,rating:4.3,reviews:78,badge:"1 Yr Warranty",image:"photo-1556656793-08538906a9f8",description:"Keep tabs on the essentials. Clip a tracker to your keys or bag and spend less time looking for them.",specs:["Works with companion app","Replaceable battery","Loud separation alert"],variants:["White","Coral"]},
+      {id:23,name:"DeskGlow Touch Table Lamp",category:"Gadgets",price:1099,mrp:1599,rating:4.5,reviews:84,badge:"1 Yr Warranty",image:"photo-1507473885765-e6ed057f782c",description:"Warm up your reading nook with gentle dimmable light and a lovely, fuss-free touch control.",specs:["Three brightness levels","Warm & cool light","USB rechargeable"],variants:["Cream","Sage"]},
+      {id:24,name:"Smart Plug Mini, 2 Pack",category:"Gadgets",price:999,mrp:1499,rating:4.4,reviews:141,badge:"1 Yr Warranty",image:"photo-1558002038-1055907df827",description:"Make everyday routines a little smarter. Schedule lights and appliances with a tap or a simple voice command.",specs:["App & voice control","Daily timer & schedule","Overload protection"],variants:["White"]},
+      {id:25,name:"Laptop Sleeve with Accessory Pocket",category:"Gadgets",price:799,mrp:1199,rating:4.5,reviews:99,badge:"Fits up to 14 in",image:"photo-1496181133206-80ce9b88a853",description:"A soft, padded home for your laptop with a handy pocket for cables, pens and the little things.",specs:["Water-resistant outer fabric","Soft fleece lining","Fits most 13–14 in laptops"],variants:["Moss","Blush","Charcoal"]},
+      {id:26,name:"Pocket Thermal Label Printer",category:"Gadgets",price:2299,mrp:3199,rating:4.2,reviews:52,badge:"1 Yr Warranty",image:"photo-1518770660439-4636190af475",description:"Print labels, checklists and tiny reminders from your phone with a delightfully compact thermal printer.",specs:["Ink-free thermal printing","Bluetooth app connection","USB-C rechargeable"],variants:["White"]},
+      {id:27,name:"Universal Travel Adapter",category:"Gadgets",price:999,mrp:1499,rating:4.5,reviews:164,badge:"1 Yr Warranty",image:"photo-1553531384-411a247ccd73",description:"One handy adapter for your next big trip, with multiple plug types and USB charging built right in.",specs:["150+ country compatibility","2 USB-A + 1 USB-C","Built-in safety shutters"],variants:["White"]},
+      {id:28,name:"GlowUp Portable Ring Light",category:"Gadgets",price:599,mrp:899,rating:4.3,reviews:115,badge:"3 Light Modes",image:"photo-1526045612212-70caf35c14df",description:"A pocket-friendly boost for video calls and quick photos. Clip it on, choose a light setting and glow.",specs:["Three colour temperatures","Rechargeable battery","Universal clip mount"],variants:["White"]},
+      {id:29,name:"6-in-1 Precision Screwdriver Set",category:"Gadgets",price:499,mrp:799,rating:4.7,reviews:235,badge:"Everyday essential",image:"photo-1581147036324-c1c89c2c8a93",description:"A tidy little tool kit for small fixes at home, from tightening glasses to opening up a gadget.",specs:["Six interchangeable bits","Magnetic aluminium handle","Compact storage case"],variants:["Navy case","Orange case"]},
+      {id:30,name:"Mini Arcade Handheld Console",category:"Gadgets",price:1899,mrp:2699,rating:4.4,reviews:73,badge:"1 Yr Warranty",image:"photo-1493711662062-fa541adb3fc8",description:"A pocketful of pixel-perfect nostalgia. Take your favourite retro-inspired games on every journey.",specs:["3.5-inch colour screen","Rechargeable battery","Handheld & TV output"],variants:["Retro Grey","Sunset"]},
+      {id:31,name:"Build-It-Yourself Robot Explorer",category:"Toys",price:1299,mrp:1899,rating:4.7,reviews:121,badge:"Age 8+ · BIS Certified",image:"photo-1485827404703-89b55fcc595e",description:"Build a curious little robot, explore how its parts work and set it rolling on its first adventure.",specs:["52-piece beginner build","Illustrated instruction guide","Requires 2 AA batteries"],variants:["Robot Explorer"]},
+      {id:32,name:"Rainbow Magnetic Tile Set, 42 pcs",category:"Toys",price:1799,mrp:2499,rating:4.8,reviews:192,badge:"Age 3+ · BIS Certified",image:"photo-1596461404969-9ae70f2830c1",description:"Stack, click and create colourful little worlds with chunky magnetic tiles made for open-ended play.",specs:["42 translucent tiles","Smooth rounded edges","Food-grade ABS plastic"],variants:["Rainbow set","Pastel set"]},
+      {id:33,name:"Dino Discovery Science Kit",category:"Toys",price:899,mrp:1299,rating:4.6,reviews:87,badge:"Age 8+ · BIS Certified",image:"photo-1535378620166-273708d44e4c",description:"Dig into a hands-on prehistoric adventure with a friendly beginner kit for future fossil hunters.",specs:["Dinosaur excavation block","Child-safe digging tools","Activity & fact booklet"],variants:["T-Rex kit","Triceratops kit"]},
+      {id:34,name:"Junior Wooden Building Blocks, 60 pcs",category:"Toys",price:799,mrp:1199,rating:4.5,reviews:109,badge:"Age 3+ · BIS Certified",image:"photo-1599623560574-39d485900c95",description:"A timeless favourite for little builders. Smooth, brightly coloured blocks invite hours of imaginative play.",specs:["60 smooth wooden blocks","Non-toxic water-based paint","Cotton storage bag"],variants:["Bright colours","Soft pastels"]},
+      {id:35,name:"Pocket Sketch & Doodle Board",category:"Toys",price:499,mrp:799,rating:4.4,reviews:153,badge:"Age 4+ · BIS Certified",image:"photo-1513364776144-60967b0f800f",description:"Doodle, wipe and start all over again. A wonderfully simple way to bring big ideas to life.",specs:["Pressure-sensitive drawing","One-touch erase button","Includes stylus"],variants:["Blue","Pink","Yellow"]},
+      {id:36,name:"Glow-in-the-Dark Constellation Kit",category:"Toys",price:599,mrp:899,rating:4.6,reviews:96,badge:"Age 5+ · BIS Certified",image:"photo-1534796636912-3b95b3ab5986",description:"Turn bedtime into a tiny trip through the stars with glowing constellation stickers and a sky guide.",specs:["100 glow star stickers","Constellation guide included","Reusable adhesive dots"],variants:["Starry Sky"]},
+      {id:37,name:"Mini RC Stunt Car",category:"Toys",price:1499,mrp:2199,rating:4.5,reviews:102,badge:"Age 6+ · BIS Certified",image:"photo-1558618666-fcd25c85cd64",description:"Big spins, small car. Race across the living room and try a few gravity-defying tricks along the way.",specs:["360° stunt flips","2.4 GHz remote control","USB rechargeable"],variants:["Volt Blue","Turbo Red"]},
+      {id:38,name:"My First Little Scientist Kit",category:"Toys",price:999,mrp:1499,rating:4.7,reviews:114,badge:"Age 6+ · BIS Certified",image:"photo-1532094349884-543bc11b234d",description:"Mix, measure and make a little mess with colourful, grown-up-approved experiments for curious kids.",specs:["12 guided experiments","Safety goggles included","Non-toxic materials"],variants:["Junior Lab"]},
+      {id:39,name:"Soft & Squishy Sensory Play Set",category:"Toys",price:649,mrp:999,rating:4.3,reviews:78,badge:"Age 3+ · BIS Certified",image:"photo-1558877385-81a1d3469a8f",description:"A soothing collection of tactile shapes and colours, perfect for calm hands and busy imaginations.",specs:["Six sensory textures","Easy-clean silicone","BPA-free materials"],variants:["Ocean mix","Garden mix"]},
+      {id:40,name:"Magnetic Maze Adventure Board",category:"Toys",price:749,mrp:1099,rating:4.5,reviews:83,badge:"Age 4+ · BIS Certified",image:"photo-1560961911-ba7ef651a56c",description:"Guide the little beads through a colourful maze with the attached magnetic wand. Fun, focused and travel-friendly.",specs:["Sealed magnetic play board","Attached stylus","Smooth rounded wooden frame"],variants:["Jungle path","Ocean path"]}
+    ];
+    const money = amount => new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR",maximumFractionDigits:0}).format(amount);
+    const imageUrl = (image, width=640) => `https://images.unsplash.com/${image}?auto=format&fit=crop&w=${width}&q=82`;
+    const readSaved = (key, fallback) => {
+      try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
+      catch { return fallback; }
+    };
+    let cart = readSaved("vp-cart", []);
+    let wishlist = readSaved("vp-wishlist", []);
+    let category = "All";
+    let wishlistOnly = false;
+    let searchQuery = "";
+    let activeProduct = null;
+    let promoApplied = false;
+    const grid = document.getElementById("productGrid");
+    const esc = text => String(text).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const saveState = () => {
+      localStorage.setItem("vp-cart", JSON.stringify(cart));
+      localStorage.setItem("vp-wishlist", JSON.stringify(wishlist));
+      updateCounts();
+    };
+    function updateCounts() {
+      document.getElementById("cartCount").textContent = cart.reduce((sum,item) => sum + item.qty, 0);
+      document.getElementById("wishCount").textContent = wishlist.length;
+      document.getElementById("drawerCount").textContent = cart.length ? `(${cart.reduce((sum,item) => sum + item.qty,0)})` : "";
+    }
+    function filteredProducts() {
+      let list = products.filter(product => (category === "All" || product.category === category) && (!wishlistOnly || wishlist.includes(product.id)) && (!searchQuery || `${product.name} ${product.category} ${product.badge}`.toLowerCase().includes(searchQuery.toLowerCase())));
+      const sort = document.getElementById("sortSelect").value;
+      if (sort === "low") list.sort((a,b) => a.price - b.price);
+      if (sort === "high") list.sort((a,b) => b.price - a.price);
+      if (sort === "rating") list.sort((a,b) => b.rating - a.rating);
+      return list;
+    }
+    function renderProducts() {
+      const list = filteredProducts();
+      document.getElementById("resultCount").textContent = `${list.length} ${list.length === 1 ? "lovely find" : "lovely finds"}${wishlistOnly ? " in your saved picks" : ""}`;
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state"><strong>${wishlistOnly ? "No saved picks just yet" : "Nothing found (for now)"}</strong>${wishlistOnly ? "Tap the heart on anything you love and it’ll be waiting here." : "Try another search or choose a different category."}</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(product => {
+        const discount = Math.round((1-product.price/product.mrp)*100);
+        const saved = wishlist.includes(product.id);
+        return `<article class="product-card" tabindex="0" role="button" aria-label="View ${esc(product.name)} details" data-product="${product.id}">
+          <div class="product-image"><img src="${imageUrl(product.image)}" alt="${esc(product.name)}" loading="lazy"><span class="sale-pill">${discount}% off</span>
+            <button class="wish-button ${saved ? "selected" : ""}" data-wish="${product.id}" aria-label="${saved ? "Remove from" : "Add to"} wishlist" aria-pressed="${saved}"><svg viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.3Z"/></svg></button>
+          </div><div class="product-info"><p class="category-label">${product.category}</p><h3>${esc(product.name)}</h3><div class="rating"><span aria-label="${product.rating} out of 5 stars">★ ${product.rating}</span><small>(${product.reviews})</small></div>
+          <div class="price-line"><span class="price">${money(product.price)}</span><span class="mrp">${money(product.mrp)}</span><span class="discount">${discount}% off</span></div><span class="product-badge">${esc(product.badge)}</span></div></article>`;
+      }).join("");
+    }
+    function showOverlay(id) {
+      document.getElementById(id).classList.add("open");
+      document.body.classList.add("locked");
+    }
+    function closeOverlay(id) {
+      document.getElementById(id).classList.remove("open");
+      if (!document.querySelector(".overlay.open")) document.body.classList.remove("locked");
+    }
+    function openDetails(id) {
+      const product = products.find(item => item.id === id);
+      if (!product) return;
+      activeProduct = product;
+      document.getElementById("detailContent").innerHTML = `<div class="detail-photo"><img src="${imageUrl(product.image,900)}" alt="${esc(product.name)}"></div><div class="detail-copy">
+        <p class="category-label">${product.category} · ${esc(product.badge)}</p><h2>${esc(product.name)}</h2><div class="rating">★ ${product.rating} <small>(${product.reviews} happy reviews)</small></div>
+        <div class="detail-price">${money(product.price)} <del>${money(product.mrp)}</del></div><p>${esc(product.description)}</p>
+        <table class="spec-table" aria-label="Product specifications">${product.specs.map((spec,index) => `<tr><td>${["The good bits","Nice to know","In the box"][index]}</td><td>${esc(spec)}</td></tr>`).join("")}<tr><td>Safety / support</td><td>${esc(product.badge)}</td></tr></table>
+        ${product.variants.length > 1 ? `<label class="variant-label" for="variantSelect">Choose your colour / style</label><select class="variant-select" id="variantSelect">${product.variants.map(value => `<option>${esc(value)}</option>`).join("")}</select>` : `<input type="hidden" id="variantSelect" value="${esc(product.variants[0])}">`}
+        <label class="variant-label" for="pinInput">Check delivery to your PIN code</label><div class="delivery-check"><input id="pinInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit PIN code" aria-label="Delivery PIN code"><button id="checkPin">Check</button></div><p class="inline-message" id="pinMessage" aria-live="polite"></p>
+        <button class="primary-button add-button" id="addToCart">Add to bag · ${money(product.price)}</button></div>`;
+      showOverlay("detailOverlay");
+    }
+    function toggleWishlist(id) {
+      wishlist = wishlist.includes(id) ? wishlist.filter(item => item !== id) : [...wishlist,id];
+      saveState(); renderProducts();
+    }
+    function renderCart() {
+      const drawer = document.getElementById("drawerItems");
+      if (!cart.length) drawer.innerHTML = `<div class="cart-empty">Your bag is taking a little breather.<br><br>Find something lovely to add?</div>`;
+      else drawer.innerHTML = cart.map(item => {
+        const product = products.find(p => p.id === item.id);
+        if (!product) return "";
+        return `<div class="cart-item"><img src="${imageUrl(product.image,180)}" alt=""><div><h3>${esc(product.name)}</h3><span class="item-variant">${esc(item.variant)}</span><div class="item-price">${money(product.price)}</div><div class="quantity"><button data-quantity="-1" data-id="${product.id}" data-variant="${esc(item.variant)}" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button data-quantity="1" data-id="${product.id}" data-variant="${esc(item.variant)}" aria-label="Increase quantity">+</button></div></div><button class="remove-button" data-remove="${product.id}" data-variant="${esc(item.variant)}">Remove</button></div>`;
+      }).join("");
+      const subtotalValue = cart.reduce((sum,item) => sum + (products.find(p => p.id === item.id)?.price || 0) * item.qty, 0);
+      const discountValue = promoApplied ? Math.round(subtotalValue * .1) : 0;
+      document.getElementById("subtotal").textContent = money(subtotalValue);
+      document.getElementById("discountAmount").textContent = `−${money(discountValue)}`;
+      document.getElementById("discountLine").hidden = !promoApplied || !subtotalValue;
+      document.getElementById("grandTotal").textContent = money(subtotalValue-discountValue);
+      document.getElementById("checkoutTotal").textContent = money(subtotalValue-discountValue);
+      document.getElementById("checkoutButton").disabled = !cart.length;
+      document.getElementById("checkoutButton").style.opacity = cart.length ? "1" : ".55";
+      updateCounts();
+    }
+    function addToCart(product, variant) {
+      const item = cart.find(entry => entry.id === product.id && entry.variant === variant);
+      if (item) item.qty++;
+      else cart.push({id:product.id,variant,qty:1});
+      saveState(); renderCart();
+      closeOverlay("detailOverlay"); showOverlay("cartOverlay");
+    }
+    document.getElementById("productGrid").addEventListener("click",event => {
+      const wish = event.target.closest("[data-wish]");
+      if (wish) { event.stopPropagation(); toggleWishlist(Number(wish.dataset.wish)); return; }
+      const card = event.target.closest("[data-product]");
+      if (card) openDetails(Number(card.dataset.product));
+    });
+    document.getElementById("productGrid").addEventListener("keydown",event => {
+      if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-product]")) { event.preventDefault(); openDetails(Number(event.target.dataset.product)); }
+    });
+    document.getElementById("productGrid").addEventListener("error",event => {
+      if (event.target.tagName === "IMG") event.target.src = "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=640&q=75";
+    },true);
+    document.querySelectorAll(".filter-chip").forEach(button => button.addEventListener("click",() => {
+      category = button.dataset.category; wishlistOnly = false;
+      document.querySelectorAll(".filter-chip").forEach(chip => chip.classList.toggle("active",chip === button));
+      document.getElementById("wishlistButton").setAttribute("aria-pressed","false");
+      renderProducts();
+    }));
+    document.querySelectorAll("[data-footer-category]").forEach(link => link.addEventListener("click",() => {
+      category = link.dataset.footerCategory; wishlistOnly = false;
+      document.querySelectorAll(".filter-chip").forEach(chip => chip.classList.toggle("active",chip.dataset.category === category));
+      renderProducts();
+    }));
+    document.getElementById("searchInput").addEventListener("input",event => { searchQuery = event.target.value.trim(); renderProducts(); });
+    document.getElementById("sortSelect").addEventListener("change",renderProducts);
+    document.getElementById("shopNow").addEventListener("click",() => document.getElementById("shop").scrollIntoView({behavior:"smooth"}));
+    document.getElementById("wishlistButton").addEventListener("click",() => {
+      wishlistOnly = !wishlistOnly;
+      document.getElementById("wishlistButton").setAttribute("aria-pressed",String(wishlistOnly));
+      renderProducts();
+      document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+    });
+    document.getElementById("cartButton").addEventListener("click",() => { renderCart(); showOverlay("cartOverlay"); });
+    document.getElementById("detailOverlay").addEventListener("click",event => { if (event.target.id === "detailOverlay") closeOverlay("detailOverlay"); });
+    document.getElementById("cartOverlay").addEventListener("click",event => { if (event.target.id === "cartOverlay") closeOverlay("cartOverlay"); });
+    document.getElementById("checkoutOverlay").addEventListener("click",event => { if (event.target.id === "checkoutOverlay") closeOverlay("checkoutOverlay"); });
+    document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click",() => closeOverlay(button.dataset.close)));
+    document.addEventListener("keydown",event => { if (event.key === "Escape") document.querySelectorAll(".overlay.open").forEach(overlay => closeOverlay(overlay.id)); });
+    document.getElementById("detailContent").addEventListener("click",event => {
+      if (event.target.closest("#addToCart") && activeProduct) addToCart(activeProduct,document.getElementById("variantSelect").value);
+      if (event.target.closest("#checkPin")) {
+        const pin = document.getElementById("pinInput").value.trim();
+        const message = document.getElementById("pinMessage");
+        if (!/^\d{6}$/.test(pin)) { message.style.color = "#d65b57"; message.textContent = "Enter a valid 6-digit PIN code."; }
+        else { message.style.color = "#258d68"; message.textContent = "Lovely! Delivery is available in 3–5 days."; }
+      }
+    });
+    document.getElementById("drawerItems").addEventListener("click",event => {
+      const quantity = event.target.closest("[data-quantity]");
+      const remove = event.target.closest("[data-remove]");
+      if (quantity) {
+        const item = cart.find(entry => entry.id === Number(quantity.dataset.id) && entry.variant === quantity.dataset.variant);
+        if (item) { item.qty += Number(quantity.dataset.quantity); if (item.qty <= 0) cart = cart.filter(entry => entry !== item); }
+        saveState(); renderCart();
+      } else if (remove) {
+        cart = cart.filter(entry => !(entry.id === Number(remove.dataset.remove) && entry.variant === remove.dataset.variant));
+        saveState(); renderCart();
+      }
+    });
+    document.getElementById("promoButton").addEventListener("click",() => {
+      const message = document.getElementById("promoMessage");
+      if (document.getElementById("promoInput").value.trim().toUpperCase() === "WELCOME10") {
+        promoApplied = true; message.textContent = "Nice! 10% off has been applied."; message.style.color = "#258d68";
+      } else {
+        promoApplied = false; message.textContent = "That code didn’t work. Try WELCOME10."; message.style.color = "#d65b57";
+      }
+      renderCart();
+    });
+    document.getElementById("checkoutButton").addEventListener("click",() => {
+      if (!cart.length) return;
+      closeOverlay("cartOverlay");
+      document.getElementById("checkoutFormWrap").hidden = false;
+      document.getElementById("successState").hidden = true;
+      document.getElementById("checkoutForm").reset();
+      renderCart(); showOverlay("checkoutOverlay");
+    });
+    document.getElementById("checkoutForm").addEventListener("submit",event => {
+      event.preventDefault();
+      if (!event.currentTarget.reportValidity()) return;
+      const name = document.getElementById("fullName").value.trim().split(/\s+/)[0];
+      const orderId = `VP${Math.floor(100000+Math.random()*900000)}`;
+      document.getElementById("successMessage").textContent = `Thanks, ${name}! Order ${orderId} is confirmed. We’ll send your delivery updates shortly.`;
+      document.getElementById("checkoutFormWrap").hidden = true;
+      document.getElementById("successState").hidden = false;
+      cart = []; promoApplied = false; saveState(); renderCart();
+    });
+    document.getElementById("doneButton").addEventListener("click",() => closeOverlay("checkoutOverlay"));
+    renderProducts(); renderCart(); updateCounts();
+  </script>
+</body>
+</html>
